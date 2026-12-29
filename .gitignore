@@ -1,0 +1,25 @@
+# Large rendered outputs & temporary scratch files
+renders/
+temp/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Nested git repo copy of hybrid-3d-explainer-shorts (tracked at root folder)
+.agents/skills/hybrid-3d-explainer-shorts/
