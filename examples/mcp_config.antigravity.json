@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "colab-mcp": {
+      "command": "C:\\Users\\YOUR_USER\\.local\\bin\\colab-mcp.exe",
+      "args": []
+    }
+  }
+}
