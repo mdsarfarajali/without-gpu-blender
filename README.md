@@ -240,6 +240,7 @@ When an AI agent opens this workspace and is asked to run GPU rendering or video
 7. **Always check exact folder names in Drive:** Trailing spaces or capitalization differences happen often (e.g., `MyDrive/Gameplay ` vs `MyDrive/gameplay`). List `os.listdir('/content/drive/MyDrive')` first and match case-insensitively with `.strip()`.
 8. **Avoid GitHub rate limits in Colab:** Prefer `apt-get install fonts-montserrat` instead of downloading individual TTFs from `raw.githubusercontent.com` (which can hit HTTP 503).
 9. **Verify final outputs:** Run `ffprobe` on the output MP4 to confirm video codec (`h264`), audio codec (`aac`), resolution, frame rate, duration, and file size before finishing.
+10. **Switching free-tier Google accounts:** When a user hits Colab's free T4 GPU usage limit, advise them to **switch to a separate Chrome profile** (so the new account opens as `authuser=0`), **not** to switch Google accounts inside the same browser profile (`?authuser=1`), which drops the `#mcpProxyToken=...&mcpProxyPort=...` URL hash and breaks the MCP handshake.
 
 ---
 
@@ -269,6 +270,8 @@ without-gpu-blender/
 | Issue | Cause | Fix |
 | :--- | :--- | :--- |
 | `ValueError: mount failed` | Google Drive popup wasn't approved within the 2-minute timeout | Re-run the mount cell and click **Connect to Google Drive → Allow** in the Colab tab promptly |
+| `Cannot connect to GPU backend` / free-tier GPU limit | Temporary Google Colab free T4 usage limit reached | **Switch Chrome profile** (not just the Google account inside the same tab!) so the new account opens as `authuser=0` automatically — or wait ~12–24 hours for the quota to reset |
+| Colab disconnects right after switching account (`?authuser=1`) | Switching Google accounts in the same Chrome profile reloads the page and drops `#mcpProxyToken=...&mcpProxyPort=...` | Create/switch to a **separate Chrome profile** signed into the second Google account (keep it as default when running `open_colab_browser_connection`). As a quick manual fallback, insert `?authuser=1` right **before** `#mcpProxyToken=` while keeping the real token and port intact |
 | `colab-mcp` tools don't appear after connecting | Dynamic tool list not refreshed | Reload MCP Servers in your client while keeping the connected Colab tab open |
 | `run_code_cell` times out after `3m0s` | Long OCR/render job exceeded MCP timeout | Call `get_cells(includeOutputs=true)` — the cell usually finishes cleanly on Colab |
 | Folder not found in `MyDrive` | Trailing space or different capitalization | Inspect `os.listdir("/content/drive/MyDrive")` and match with `.strip().lower()` |
